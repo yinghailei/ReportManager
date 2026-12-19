@@ -1,0 +1,213 @@
+:root {
+  --rm-bg: #f4f6fa;
+  --rm-card-bg: #ffffff;
+  --rm-border: #e4e7ed;
+  --rm-text: #1f2937;
+  --rm-text-secondary: #6b7280;
+  --rm-header-bg: #ffffff;
+  --rm-sidebar-bg: #1e293b;
+  --rm-sidebar-text: #cbd5e1;
+  --rm-sidebar-active: #3b82f6;
+  --rm-primary: #3b82f6;
+  --rm-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.06);
+
+  --rm-alert-minor-bg: #fff7e6;
+  --rm-alert-minor-text: #b45309;
+  --rm-alert-minor-border: #f59e0b;
+  --rm-alert-severe-bg: #fef2f2;
+  --rm-alert-severe-text: #b91c1c;
+  --rm-alert-severe-border: #ef4444;
+  --rm-normal-text: #059669;
+}
+
+html.dark {
+  --rm-bg: #0f172a;
+  --rm-card-bg: #1e293b;
+  --rm-border: #334155;
+  --rm-text: #e2e8f0;
+  --rm-text-secondary: #94a3b8;
+  --rm-header-bg: #1e293b;
+  --rm-sidebar-bg: #0b1220;
+  --rm-sidebar-text: #94a3b8;
+  --rm-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(0, 0, 0, 0.35);
+
+  --rm-alert-minor-bg: #4a3410;
+  --rm-alert-minor-text: #fbbf24;
+  --rm-alert-minor-border: #d97706;
+  --rm-alert-severe-bg: #4c1d1d;
+  --rm-alert-severe-text: #fca5a5;
+  --rm-alert-severe-border: #dc2626;
+  --rm-normal-text: #34d399;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--rm-bg);
+  color: var(--rm-text);
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ============ 通用卡片 ============ */
+.rm-card {
+  background: var(--rm-card-bg);
+  border: 1px solid var(--rm-border);
+  border-radius: 10px;
+  box-shadow: var(--rm-shadow);
+}
+
+.rm-page {
+  padding: 16px 20px 28px;
+}
+
+.rm-page-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.rm-page-desc {
+  font-size: 13px;
+  color: var(--rm-text-secondary);
+  margin: 0 0 16px;
+}
+
+.rm-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.rm-filter-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rm-filter-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 18px;
+  font-size: 12px;
+  color: var(--rm-text-secondary);
+  white-space: nowrap;
+}
+
+/* 标签内的小按钮不应撑高标签行 */
+.rm-filter-label .el-button {
+  height: 16px;
+  min-height: 16px;
+  padding: 0 2px;
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* 多选下拉的标签保持单行，避免撑高筛选栏 */
+.rm-filter-bar .el-select__tags,
+.rm-filter-bar .el-select__selected-item {
+  flex-wrap: nowrap;
+}
+
+.rm-filter-bar .el-select__tags {
+  overflow: hidden;
+}
+
+.rm-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.rm-section-dot {
+  width: 4px;
+  height: 15px;
+  border-radius: 2px;
+  background: var(--rm-primary);
+}
+
+/* ============ 告警样式 ============ */
+.rm-alert-minor {
+  background-color: var(--rm-alert-minor-bg) !important;
+  color: var(--rm-alert-minor-text) !important;
+  font-weight: 600;
+}
+
+.rm-alert-severe {
+  background-color: var(--rm-alert-severe-bg) !important;
+  color: var(--rm-alert-severe-text) !important;
+  font-weight: 700;
+}
+
+.rm-alert-minor-cell {
+  box-shadow: inset 3px 0 0 var(--rm-alert-minor-border);
+}
+
+.rm-alert-severe-cell {
+  box-shadow: inset 3px 0 0 var(--rm-alert-severe-border);
+}
+
+/* ============ Element Plus 微调 ============ */
+.el-card {
+  --el-card-border-color: var(--rm-border);
+}
+
+.el-table th.el-table__cell {
+  background-color: var(--rm-bg) !important;
+  color: var(--rm-text-secondary);
+  font-weight: 600;
+}
+
+.el-table .cell {
+  white-space: nowrap;
+}
+
+/* 数字类单元格右对齐 */
+.rm-num-cell {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============ 滚动条 ============ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ============ 动画 ============ */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.18s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}

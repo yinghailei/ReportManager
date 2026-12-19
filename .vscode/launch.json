@@ -1,0 +1,31 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Vite Dev Server (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:5173",
+      "webRoot": "${workspaceFolder}",
+      "preLaunchTask": "dev",
+      "sourceMaps": true,
+      "skipFiles": ["<node_internals>/**", "**/node_modules/**"]
+    },
+    {
+      "name": "Attach to Chrome (:9222)",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9222,
+      "url": "http://127.0.0.1:5173/*",
+      "webRoot": "${workspaceFolder}"
+    },
+    {
+      "name": "Preview Build (Chrome)",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://127.0.0.1:4173",
+      "webRoot": "${workspaceFolder}/dist",
+      "preLaunchTask": "preview"
+    }
+  ]
+}
